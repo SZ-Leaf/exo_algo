@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Document</title>
+</head>
+<body>
+   
+   <script>
+      const states = {ROUGE: 'VERT', VERT: 'ORANGE', ORANGE: 'ROUGE'};
+
+function prochainEtat(etat) {
+   // switch(etat){
+   //    case "ROUGE":
+   //       state = states.VERT;
+   //       return state;
+   //    case "VERT":
+   //       state = states.ORANGE;
+   //       return state;
+   //    case "ORANGE":
+   //       state = states.ROUGE;
+   //       return state;
+   // }
+   return states[etat];
+}
+
+const messages = {
+   ROUGE: "[ROUGE] - Passage interdit",
+   VERT: "[VERT] - Vous pouvez passer",
+   ORANGE: "[ORANGE] - Préparez-vous à vous arrêter"
+};
+
+function peutPasser(etat) {
+   return messages[etat];
+}
+
+// 6 transitions
+let currentState = "ROUGE";
+for (let i = 0; i < 6; i++) {
+   console.log(peutPasser(currentState));
+   currentState = prochainEtat(currentState);
+}
+   </script>
+</body>
+</html>
